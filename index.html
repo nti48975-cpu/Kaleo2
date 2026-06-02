@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แกลเลอรี่ + เพลง</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(120deg, #ffe4e1, #e0ffff);
+  text-align: center;
+  padding: 20px;
+}
+
+h2 {
+  color: #444;
+}
+
+/* gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.modal img {
+  max-width: 80%;
+  max-height: 70%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+/* ปุ่มปิด */
+.close {
+  background: hotpink;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🖼️🎵 แกลเลอรี่ + เพลง</h2>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- modal -->
+<div class="modal" id="modal">
+  <img id="modalImg">
+  <button class="close" onclick="closeImg()">❌ ปิด</button>
+</div>
+
+<!-- 🎵 เพลง -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/23/audio_7c1b0b2a6d.mp3">
+</audio>
+
+<script>
+
+/* รูป */
+function getImg(id) {
+  return `https://picsum.photos/200/200?random=${id}`;
+}
+
+let gallery = document.getElementById("gallery");
+
+for (let i = 1; i <= 60; i++) {
+  let img = document.createElement("img");
+  img.src = getImg(i);
+
+  img.onclick = () => openImg(img);
+
+  gallery.appendChild(img);
+}
+
+/* เปิดรูป + เล่นเพลง */
+function openImg(img) {
+  document.getElementById("modal").style.display = "flex";
+  document.getElementById("modalImg").src = img.src;
+
+  let music = document.getElementById("music");
+  music.currentTime = 0;
+  music.play();
+}
+
+/* ปิดรูป + หยุดเพลง */
+function closeImg() {
+  document.getElementById("modal").style.display = "none";
+
+  let music = document.getElementById("music");
+  music.pause();
+}
+
+</script>
+
+</body>
+  </html>
